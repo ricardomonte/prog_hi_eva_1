@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonList, IonSelect, IonSelectOption } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonList, IonSelect, IonSelectOption, IonCard, IonCardContent} from '@ionic/angular';
 import { NgIf } from '@angular/common';
 import { CirculoComponent } from '../circulo/circulo.component';
 import { TrianguloComponent } from '../triangulo/triangulo.component';
@@ -16,6 +16,8 @@ import { TrianguloComponent } from '../triangulo/triangulo.component';
     IonList,
     IonSelect,
     IonSelectOption,
+    IonCard,
+    IonCardContent,
     NgIf,
     CirculoComponent,
     TrianguloComponent

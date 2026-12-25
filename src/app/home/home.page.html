@@ -1,27 +1,14 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <ion-list>
-      <ion-item>
-        <ion-select aria-label="Fruit" placeholder="Select all fruits that apply" (ionChange)="handleChange($event)">
+<ion-content>
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-select mode="md" interface="alert" label="Figura Geometrica" placeholder="Escoja una figura geometrica" (ionChange)="handleChange($event)">
           <ion-select-option value="circulo">Circulo</ion-select-option>
           <ion-select-option value="triangulo">Triangulo</ion-select-option>
         </ion-select>
       </ion-item>
-    </ion-list>
-
-    <app-circulo *ngIf="opcion === 'circulo'"></app-circulo>
-    <app-triangulo *ngIf="opcion === 'triangulo'"></app-triangulo>
-  </div>
+      <app-circulo *ngIf="opcion === 'circulo'"></app-circulo>
+      <app-triangulo *ngIf="opcion === 'triangulo'"></app-triangulo>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

@@ -9,7 +9,7 @@ export class Circulo extends FiguraGeometrica {
         super(nombre)
     }
     override calcularPerimetro(): number {
-        return this.radio * 2 * Math.PI;
+        return Math.round((this.radio * 2 * Math.PI) * 100) / 100;
     }
 }
 

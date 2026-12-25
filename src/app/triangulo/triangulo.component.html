@@ -1,1 +1,43 @@
 <p>triangulo works!</p>
+<form (ngSubmit)="calcular()">
+    <ion-item>
+        <ion-input
+            label="Lado A(cm)"
+            type="number"
+            name="ladoA"
+            [(ngModel)] = "lados.ladoA"
+            min=1
+            required>
+        </ion-input>
+    </ion-item>
+    <ion-item>
+        <ion-input
+            label="Lado B(cm)"
+            type="number"
+            name="ladoB"
+            [(ngModel)] = "lados.ladoB"
+            min=1
+            required>
+        </ion-input>
+    </ion-item>
+    <ion-item>
+        <ion-input
+            label="Lado C(cm)"
+            type="number"
+            name="ladoC"
+            [(ngModel)] = "lados.ladoC"
+            min=1
+            required>
+        </ion-input>
+    </ion-item>
+    <ion-item>
+        <ion-button 
+            expand="block"
+            type="submit">
+            Calcular
+        </ion-button>
+    </ion-item>
+</form>
+@if (resultadoPerimetro !== null) {
+    <p>El perimetro es: {{resultadoPerimetro}}</p>
+}
