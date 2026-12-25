@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './triangulo.component.html',
   styleUrls: ['./triangulo.component.scss'],
   imports: [],
+  standalone: true,
 })
 export class TrianguloComponent implements OnInit {
   constructor() {}

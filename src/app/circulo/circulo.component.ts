@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './circulo.component.html',
   styleUrls: ['./circulo.component.scss'],
   imports: [],
+  standalone: true,
 })
 export class CirculoComponent implements OnInit {
   constructor() {}
