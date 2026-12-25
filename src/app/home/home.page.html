@@ -12,7 +12,16 @@
   </ion-header>
 
   <div id="container">
-    <app-circulo></app-circulo>
-    <app-triangulo></app-triangulo>
+    <ion-list>
+      <ion-item>
+        <ion-select aria-label="Fruit" placeholder="Select all fruits that apply" (ionChange)="handleChange($event)">
+          <ion-select-option value="circulo">Circulo</ion-select-option>
+          <ion-select-option value="triangulo">Triangulo</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <app-circulo *ngIf="opcion === 'circulo'"></app-circulo>
+    <app-triangulo *ngIf="opcion === 'triangulo'"></app-triangulo>
   </div>
 </ion-content>
