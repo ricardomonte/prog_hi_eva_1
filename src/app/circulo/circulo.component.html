@@ -1,23 +1,38 @@
-<p>circulo works!</p>
+<ion-card>
+    <ion-card-header>
+        <ion-card-title>Circulo</ion-card-title>
+        <ion-card-subtitle>Perimetro</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+        <ion-item lines="none">
+            <ion-text color="medium">
+
+                El perimetro de un circulo es la longitud de la linea que forma su borde. 
+            </ion-text>
+        </ion-item>
+        <ion-item lines="none">
+            <ion-img src="assets/circulo.png" alt="Diagrama perimetro circulo"></ion-img>
+        </ion-item>
+    </ion-card-content>
+</ion-card>
 <form (ngSubmit)="calcular()">
-    <ion-item>
+    <ion-item lines="none">
         <ion-input
+            labelPlacement="stacked"
+            fill="solid"
             label="Radio(cm)"
             type="number"
             name="radioCirculo"
             [(ngModel)] = "radioCirculo"
-            min=1
             required>
         </ion-input>
     </ion-item>
-    <ion-item>
-        <ion-button 
-            expand="block"
-            type="submit">
-            Calcular
-        </ion-button>
-    </ion-item>
+    <ion-button expand="block" type="submit">
+        Calcular
+    </ion-button>
 </form>
 @if (resultadoPerimetro !== null) {
-    <p>El perimetro es: {{resultadoPerimetro}}</p>
+    <ion-text class="resultado" color="dark">
+        <p>El perimetro es: {{resultadoPerimetro}}</p>
+    </ion-text>
 }

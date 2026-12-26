@@ -1,0 +1,21 @@
+ion-card-header {
+  display: flex;
+  flex-direction: column;
+}
+
+ion-button {
+    width: 50%;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+}
+
+ion-input {
+    --highlight-color-valid: var(--ion-color-dark);
+    --highlight-color-focused: var(--highlight-color-valid);
+}
+
+.resultado {
+    text-align: center;
+    color: black;
+}

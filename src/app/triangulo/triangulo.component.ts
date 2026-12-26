@@ -1,18 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { Triangulo } from '../models/figura-geometrica.model';
 import { FormsModule } from '@angular/forms';
-import { IonButton, IonInput, IonItem } from '@ionic/angular';
+import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonImg, IonInput, IonItem, IonText} from '@ionic/angular';
 
 @Component({
   selector: 'app-triangulo',
   templateUrl: './triangulo.component.html',
   styleUrls: ['./triangulo.component.scss'],
-  imports: [FormsModule, IonItem, IonInput, IonButton],
+  imports: [FormsModule, IonItem, IonInput, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonImg, IonText],
   standalone: true,
 })
 export class TrianguloComponent implements OnInit {
   constructor() {}
   ngOnInit() {}
+
+  camposLados: {key: 'ladoA' | 'ladoB' | 'ladoC'; label: string }[] = [
+    {key: 'ladoA', label: 'Lado A(cm)'},
+    {key: 'ladoB', label: 'Lado B(cm)'},
+    {key: 'ladoC', label: 'Lado C(cm)'}
+  ];
 
   lados = {
     ladoA: null as number | null,
