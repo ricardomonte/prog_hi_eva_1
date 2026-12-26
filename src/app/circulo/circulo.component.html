@@ -18,19 +18,26 @@
 <form (ngSubmit)="calcular()">
     <ion-item lines="none">
         <ion-input
+            mode="md"
             labelPlacement="stacked"
             fill="solid"
             label="Radio(cm)"
             type="number"
             name="radioCirculo"
             [(ngModel)] = "radioCirculo"
+            min="1"
             required>
         </ion-input>
     </ion-item>
-    <ion-button expand="block" type="submit">
+    <ion-button expand="block" type="submit" size="small">
         Calcular
     </ion-button>
 </form>
+@if (mensajeError !== "") {
+    <ion-text class="resultado" color="danger">
+        <p>{{mensajeError}}</p>
+    </ion-text>
+}
 @if (resultadoPerimetro !== null) {
     <ion-text class="resultado" color="dark">
         <p>El perimetro es: {{resultadoPerimetro}}</p>

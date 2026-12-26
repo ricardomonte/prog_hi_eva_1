@@ -26,15 +26,25 @@ export class TrianguloComponent implements OnInit {
     ladoC: null as number | null
   };
 
-  
+  mensajeError: string = ""
   resultadoPerimetro: number | null = null;
 
   calcular() {
     const {ladoA, ladoB, ladoC } = this.lados;
 
     if (ladoA === null || ladoB === null || ladoC === null){
+      this.mensajeError = "Los lados no pueden estar vacios";
+      this.resultadoPerimetro = null;
       return;
-    } 
+    }
+
+    if (ladoA <= 0 || ladoB <= 0 || ladoC <= 0) {
+      this.mensajeError = "Los lados del triangulo no pueden ser menor o igual a cero";
+      this.resultadoPerimetro = null;
+      return;
+    }
+    
+    this.mensajeError = "";
     const perimetro = new Triangulo("Triangulo", ladoA, ladoB, ladoC).calcularPerimetro();
     this.resultadoPerimetro = perimetro; 
   }

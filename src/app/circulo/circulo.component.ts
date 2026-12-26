@@ -14,10 +14,24 @@ export class CirculoComponent implements OnInit {
   constructor() {}
   ngOnInit() {}
 
-  radioCirculo: number = 0;
+  mensajeError: string = ""
+  radioCirculo: number | null = null;
   resultadoPerimetro: number | null = null;
 
   calcular() {
+    if (this.radioCirculo === null) {
+      this.mensajeError = "El radio del circulo no puede estar vacio";
+      this.resultadoPerimetro = null;
+      return;  
+    }
+
+    if (this.radioCirculo <= 0 ) {
+      this.mensajeError = "El radio del circulo no puede ser menor o igual a cero";
+      this.resultadoPerimetro = null;
+      return;
+    }
+
+    this.mensajeError = ""
     const perimetro = new Circulo("Circulo", this.radioCirculo).calcularPerimetro();
     this.resultadoPerimetro = perimetro; 
   }

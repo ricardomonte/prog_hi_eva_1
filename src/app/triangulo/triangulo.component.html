@@ -18,6 +18,8 @@
     @for (campo of camposLados; track campo.key) {
         <ion-item lines="none">
             <ion-input
+                id="lad-{{campo.key + 1}}"
+                mode="md"
                 [label]="campo.label"
                 fill="solid"
                 labelPlacement="stacked"
@@ -29,16 +31,17 @@
             </ion-input>
         </ion-item>
     }
-    <ion-item>
-        <ion-button 
-            expand="block"
-            type="submit">
-            Calcular
-        </ion-button>
-    </ion-item>
+    <ion-button expand="block" type="submit" size="small">
+        Calcular
+    </ion-button>
 </form>
+@if (mensajeError !== "") {
+    <ion-text class="resultado" color="danger">
+        <p>{{mensajeError}}</p>
+    </ion-text>
+}
 @if (resultadoPerimetro !== null) {
-    <ion-text color="dark">
+    <ion-text class="resultado" color="dark">
         <p>El perimetro es: {{resultadoPerimetro}}</p>
     </ion-text>
 }
